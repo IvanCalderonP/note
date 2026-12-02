@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: note
+    env_file: .env
+    ports:
+      - "8100:8000"
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - leyamor_net
+
+networks:
+  # Red donde ya vive el contenedor postgres13 (DNS: postgres13).
+  leyamor_net:
+    external: true
